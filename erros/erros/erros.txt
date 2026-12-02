@@ -1,0 +1,22 @@
+1. const url = '...' + ID;
+Variável com caixa errada: Usei ID em maiúsculas na URL, mas o parâmetro da função é id em minúsculas.
+
+2. function buscarPost(id)
+Falta de async: Esqueci de declarar a função como async para poder usar o await.
+
+3. const resposta = fetch(url);
+Falta de await no fetch: Chamei fetch(url) sem await, retornando apenas uma Promise pendente em vez da resposta.
+
+4. if (resposta.ok)
+Lógica invertida no if: Usei if (resposta.ok) em vez de if (!resposta.ok), lançando um erro quando a requisição dá certo.
+
+5. const post = resposta.json;
+resposta.json incompleto: Faltaram os parênteses () para chamar o método e o await para esperar a conversão.
+
+6. post.titulo
+Propriedade errada: Acessei post.titulo, mas a API retorna o campo em inglês (post.title).
+
+7. catch { console.error('Falha:', erro.message); }
+Parâmetro ausente no catch: Usei erro.message sem declarar (erro) na assinatura do catch.
+
+
